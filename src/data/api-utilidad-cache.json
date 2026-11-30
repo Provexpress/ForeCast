@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T13:11:11.191Z",
+  "updatedAt": "2026-11-30T15:10:11.154Z",
   "currentMonthKey": "2026-11",
   "vendedores": [
     {
@@ -302,9 +302,9 @@
     {
       "Id": "PRITb4Ak9Cg2Mc6Xa7Kb",
       "Descripcion": "Oscar Fernando Morales Neira",
-      "Valor_Mercancia": 133988350,
-      "Valor_Costo": 113836847.45,
-      "Valor_Utilidad": 20151502.55,
+      "Valor_Mercancia": 134258350,
+      "Valor_Costo": 114071382.55,
+      "Valor_Utilidad": 20186967.45,
       "Porcentaje_Utilidad": 15.04,
       "Grupo_Personal": "Grupo Novoa"
     },
@@ -4324,7 +4324,7 @@
     },
     "2026-11": {
       "fechaInicial": "2026-11-01",
-      "fechaFinal": "2026-11-29",
+      "fechaFinal": "2026-11-30",
       "totalVendedores": 45,
       "vendedores": [
         {
@@ -4627,9 +4627,9 @@
         {
           "Id": "PRITb4Ak9Cg2Mc6Xa7Kb",
           "Descripcion": "Oscar Fernando Morales Neira",
-          "Valor_Mercancia": 133988350,
-          "Valor_Costo": 113836847.45,
-          "Valor_Utilidad": 20151502.55,
+          "Valor_Mercancia": 134258350,
+          "Valor_Costo": 114071382.55,
+          "Valor_Utilidad": 20186967.45,
           "Porcentaje_Utilidad": 15.04,
           "Grupo_Personal": "Grupo Novoa"
         },
