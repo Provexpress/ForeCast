@@ -1,23 +1,23 @@
 {
-  "updatedAt": "2026-12-08T15:22:18.863Z",
+  "updatedAt": "2026-12-09T17:47:14.911Z",
   "currentMonthKey": "2026-12",
   "vendedores": [
     {
       "Id": "PRIIy7Os5Yx2Bp8Gf1Ek",
       "Descripcion": "Carolina Sanchez Pachon",
-      "Valor_Mercancia": 50333122.02,
-      "Valor_Costo": 37621628.38,
-      "Valor_Utilidad": 12711493.64,
-      "Porcentaje_Utilidad": 25.25,
+      "Valor_Mercancia": 50907122.02,
+      "Valor_Costo": 38079107.37,
+      "Valor_Utilidad": 12828014.65,
+      "Porcentaje_Utilidad": 25.2,
       "Grupo_Personal": null
     },
     {
       "Id": "PRIZn5Ww1Be2Dq5Ho2Uc",
       "Descripcion": "Rafael Francisco Novoa Palladino",
-      "Valor_Mercancia": 80839012.93,
-      "Valor_Costo": 16053547.37,
-      "Valor_Utilidad": 64785465.56,
-      "Porcentaje_Utilidad": 80.14,
+      "Valor_Mercancia": 90345991.93,
+      "Valor_Costo": 17079547.37,
+      "Valor_Utilidad": 73266444.56,
+      "Porcentaje_Utilidad": 81.1,
       "Grupo_Personal": null
     },
     {
@@ -32,10 +32,10 @@
     {
       "Id": "PRIFa2Ec2Dw9Xo9Cs3Dp",
       "Descripcion": "Karent Carrillo Marin",
-      "Valor_Mercancia": 19026110,
-      "Valor_Costo": 14429120.95,
-      "Valor_Utilidad": 4596989.05,
-      "Porcentaje_Utilidad": 24.16,
+      "Valor_Mercancia": 19146110,
+      "Valor_Costo": 14516120.95,
+      "Valor_Utilidad": 4629989.05,
+      "Porcentaje_Utilidad": 24.18,
       "Grupo_Personal": "Grupo Beltran"
     },
     {
@@ -50,19 +50,19 @@
     {
       "Id": "PRILc9Hq2Ew2Jy0By2Ue",
       "Descripcion": "Claudia Patricia Triana Olaya",
-      "Valor_Mercancia": 229985923.9,
-      "Valor_Costo": 194463014.17,
-      "Valor_Utilidad": 35522909.73,
-      "Porcentaje_Utilidad": 15.45,
+      "Valor_Mercancia": 234927912.9,
+      "Valor_Costo": 199009679.36,
+      "Valor_Utilidad": 35918233.54,
+      "Porcentaje_Utilidad": 15.29,
       "Grupo_Personal": "Grupo Beltran"
     },
     {
       "Id": "PRILi1Ea7Oh5Db3Gu3Gc",
       "Descripcion": "Maria Angelica Alvarez Morales",
-      "Valor_Mercancia": 156250252,
-      "Valor_Costo": 134246807.34,
-      "Valor_Utilidad": 22003444.66,
-      "Porcentaje_Utilidad": 14.08,
+      "Valor_Mercancia": 167999502,
+      "Valor_Costo": 144180259.77,
+      "Valor_Utilidad": 23819242.23,
+      "Porcentaje_Utilidad": 14.18,
       "Grupo_Personal": "Grupo Beltran"
     },
     {
@@ -77,28 +77,28 @@
     {
       "Id": "PRIPz0Ah0Pp9Po0Wm9Rt",
       "Descripcion": "Lington Linares Linares",
-      "Valor_Mercancia": 232833651,
-      "Valor_Costo": 192894784.07,
-      "Valor_Utilidad": 39938866.93,
-      "Porcentaje_Utilidad": 17.15,
+      "Valor_Mercancia": 233341651,
+      "Valor_Costo": 193299138.95,
+      "Valor_Utilidad": 40042512.05,
+      "Porcentaje_Utilidad": 17.16,
       "Grupo_Personal": "Grupo Beltran"
     },
     {
       "Id": "PRIRe3Ey3Fu2Qn7Rg5Rp",
       "Descripcion": "Dilma Constanza Cuesta Rubiano",
-      "Valor_Mercancia": 36337759,
-      "Valor_Costo": 28553821.97,
-      "Valor_Utilidad": 7783937.03,
-      "Porcentaje_Utilidad": 21.42,
+      "Valor_Mercancia": 41395484,
+      "Valor_Costo": 32086340.5,
+      "Valor_Utilidad": 9309143.5,
+      "Porcentaje_Utilidad": 22.49,
       "Grupo_Personal": "Grupo Beltran"
     },
     {
       "Id": "PRIXj8Eo6Vt2Zc3Mq2Bq",
       "Descripcion": "Gina Paola Garcia Quito",
-      "Valor_Mercancia": 72543792,
-      "Valor_Costo": 60637940.98,
-      "Valor_Utilidad": 11905851.02,
-      "Porcentaje_Utilidad": 16.41,
+      "Valor_Mercancia": 76424792,
+      "Valor_Costo": 63954644.5,
+      "Valor_Utilidad": 12470147.5,
+      "Porcentaje_Utilidad": 16.32,
       "Grupo_Personal": "Grupo Beltran"
     },
     {
@@ -113,19 +113,19 @@
     {
       "Id": "PRIDd7Fx9Wd2Kx8Fm8Rf",
       "Descripcion": "Johanna Jaime Murcia",
-      "Valor_Mercancia": 108272055,
-      "Valor_Costo": 85560038.72,
-      "Valor_Utilidad": 22712016.28,
-      "Porcentaje_Utilidad": 20.98,
+      "Valor_Mercancia": 109472055,
+      "Valor_Costo": 86520038.72,
+      "Valor_Utilidad": 22952016.28,
+      "Porcentaje_Utilidad": 20.97,
       "Grupo_Personal": "Grupo Caballero"
     },
     {
       "Id": "PRIEb1Ho3Zd3Zq6Lm8Ir",
       "Descripcion": "Jasbleidy Johana Mojica",
-      "Valor_Mercancia": 40503752.44,
-      "Valor_Costo": 35232798.03,
-      "Valor_Utilidad": 5270954.41,
-      "Porcentaje_Utilidad": 13.01,
+      "Valor_Mercancia": 51740752.44,
+      "Valor_Costo": 45125275.66,
+      "Valor_Utilidad": 6615476.78,
+      "Porcentaje_Utilidad": 12.79,
       "Grupo_Personal": "Grupo Caballero"
     },
     {
@@ -140,10 +140,10 @@
     {
       "Id": "PRIEi8Cc1Ry6Iw3Um3Vj",
       "Descripcion": "Daniel Galindo Giron",
-      "Valor_Mercancia": 24870489,
-      "Valor_Costo": 21248107.83,
-      "Valor_Utilidad": 3622381.17,
-      "Porcentaje_Utilidad": 14.56,
+      "Valor_Mercancia": 42422860,
+      "Valor_Costo": 35289789.83,
+      "Valor_Utilidad": 7133070.17,
+      "Porcentaje_Utilidad": 16.81,
       "Grupo_Personal": "Grupo Caballero"
     },
     {
@@ -158,19 +158,19 @@
     {
       "Id": "PRIFz5Ei1Wk0Kv3Qs5Vl",
       "Descripcion": "Fernando Alberto Quiñonez",
-      "Valor_Mercancia": 110249237,
-      "Valor_Costo": 88577961.24,
-      "Valor_Utilidad": 21671275.76,
-      "Porcentaje_Utilidad": 19.66,
+      "Valor_Mercancia": 110486437,
+      "Valor_Costo": 88780138.68,
+      "Valor_Utilidad": 21706298.32,
+      "Porcentaje_Utilidad": 19.65,
       "Grupo_Personal": "Grupo Caballero"
     },
     {
       "Id": "PRIHo0Ea7Uv1Bp5Lp4Kp",
       "Descripcion": "Adriana Cucaita Bonilla",
-      "Valor_Mercancia": 1205000,
-      "Valor_Costo": 972504.66,
-      "Valor_Utilidad": 232495.34,
-      "Porcentaje_Utilidad": 19.29,
+      "Valor_Mercancia": 1667250,
+      "Valor_Costo": 1316950.2,
+      "Valor_Utilidad": 350299.8,
+      "Porcentaje_Utilidad": 21.01,
       "Grupo_Personal": "Grupo Caballero"
     },
     {
@@ -185,10 +185,10 @@
     {
       "Id": "PRIIc3Ot9Zh9Tn1Kp7Wk",
       "Descripcion": "Maria Alejandra Velásquez Espinosa",
-      "Valor_Mercancia": 64220275,
-      "Valor_Costo": 53505770.3,
-      "Valor_Utilidad": 10714504.7,
-      "Porcentaje_Utilidad": 16.68,
+      "Valor_Mercancia": 66341275,
+      "Valor_Costo": 55216778.3,
+      "Valor_Utilidad": 11124496.7,
+      "Porcentaje_Utilidad": 16.77,
       "Grupo_Personal": "Grupo Caballero"
     },
     {
@@ -239,19 +239,19 @@
     {
       "Id": "PRIJu3Tk9Wh4Sa6Rp2If",
       "Descripcion": "Maria Eugenia Cruz Herrera",
-      "Valor_Mercancia": 42942206,
-      "Valor_Costo": 31843028.18,
-      "Valor_Utilidad": 11099177.82,
-      "Porcentaje_Utilidad": 25.85,
+      "Valor_Mercancia": 43407308,
+      "Valor_Costo": 32087295.72,
+      "Valor_Utilidad": 11320012.28,
+      "Porcentaje_Utilidad": 26.08,
       "Grupo_Personal": "Grupo Novoa"
     },
     {
       "Id": "PRIKd7Sa8Xd1Tj4Kx1Wk",
       "Descripcion": "Rosa Maria Mendoza Mendoza",
-      "Valor_Mercancia": 43377390.33,
-      "Valor_Costo": 36078955.15,
-      "Valor_Utilidad": 7298435.18,
-      "Porcentaje_Utilidad": 16.83,
+      "Valor_Mercancia": 73081915.33,
+      "Valor_Costo": 57468629.93,
+      "Valor_Utilidad": 15613285.4,
+      "Porcentaje_Utilidad": 21.36,
       "Grupo_Personal": "Grupo Novoa"
     },
     {
@@ -275,28 +275,28 @@
     {
       "Id": "PRITb4Ak9Cg2Mc6Xa7Kb",
       "Descripcion": "Oscar Fernando Morales Neira",
-      "Valor_Mercancia": 260855336,
-      "Valor_Costo": 225341925.01,
-      "Valor_Utilidad": 35513410.99,
-      "Porcentaje_Utilidad": 13.61,
+      "Valor_Mercancia": 261912336,
+      "Valor_Costo": 226131912.01,
+      "Valor_Utilidad": 35780423.99,
+      "Porcentaje_Utilidad": 13.66,
       "Grupo_Personal": "Grupo Novoa"
     },
     {
       "Id": "PRIUe3Up1Mt8Lp6Ui2Oy",
       "Descripcion": "Javier Antonio Cortes Murcia",
-      "Valor_Mercancia": 73654044,
-      "Valor_Costo": 62467891.78,
-      "Valor_Utilidad": 11186152.22,
+      "Valor_Mercancia": 73637744,
+      "Valor_Costo": 62454492.63,
+      "Valor_Utilidad": 11183251.37,
       "Porcentaje_Utilidad": 15.19,
       "Grupo_Personal": "Grupo Novoa"
     },
     {
       "Id": "PRIWo4Qc9Hp0Gq3At2Jp",
       "Descripcion": "Wilson Fernando Sanchez Monroy",
-      "Valor_Mercancia": 9791307.82,
-      "Valor_Costo": 7584263.63,
-      "Valor_Utilidad": 2207044.19,
-      "Porcentaje_Utilidad": 22.54,
+      "Valor_Mercancia": 23159307.82,
+      "Valor_Costo": 19524263.63,
+      "Valor_Utilidad": 3635044.19,
+      "Porcentaje_Utilidad": 15.7,
       "Grupo_Personal": "Grupo Novoa"
     },
     {
@@ -311,10 +311,10 @@
     {
       "Id": "PRIBf4De8Hh5Nn1Ti1Pi",
       "Descripcion": "Yeison Alonso Urrego Cortes",
-      "Valor_Mercancia": 276870596,
-      "Valor_Costo": 221189816.17,
-      "Valor_Utilidad": 55680779.83,
-      "Porcentaje_Utilidad": 20.11,
+      "Valor_Mercancia": 282295596,
+      "Valor_Costo": 224736065.17,
+      "Valor_Utilidad": 57559530.83,
+      "Porcentaje_Utilidad": 20.39,
       "Grupo_Personal": "Grupo Romero"
     },
     {
@@ -347,10 +347,10 @@
     {
       "Id": "PRIQd5Tg4Yj2Ay8Dx1Bm",
       "Descripcion": "Jhonatan Camilo Hernandez Martinez",
-      "Valor_Mercancia": 297469468.72,
-      "Valor_Costo": 259333407.05,
-      "Valor_Utilidad": 38136061.67,
-      "Porcentaje_Utilidad": 12.82,
+      "Valor_Mercancia": 308647453.72,
+      "Valor_Costo": 269414889.02,
+      "Valor_Utilidad": 39232564.7,
+      "Porcentaje_Utilidad": 12.71,
       "Grupo_Personal": "Grupo Romero"
     },
     {
@@ -365,19 +365,19 @@
     {
       "Id": "PRIXn6Df1Ys1Ru6Zo7Yi",
       "Descripcion": "Jessica Lorena Valencia Isaza",
-      "Valor_Mercancia": 10050554.32,
-      "Valor_Costo": 7798420.14,
-      "Valor_Utilidad": 2252134.18,
-      "Porcentaje_Utilidad": 22.41,
+      "Valor_Mercancia": 14142554.32,
+      "Valor_Costo": 11518420.14,
+      "Valor_Utilidad": 2624134.18,
+      "Porcentaje_Utilidad": 18.55,
       "Grupo_Personal": "Grupo Romero"
     },
     {
       "Id": "PRIZd9Wp9Za8Hg5Lj2Sw",
       "Descripcion": "Jhonatan Steven Acevedo Fonseca",
-      "Valor_Mercancia": 20465000,
-      "Valor_Costo": 18131678.4,
-      "Valor_Utilidad": 2333321.6,
-      "Porcentaje_Utilidad": 11.4,
+      "Valor_Mercancia": 54679000,
+      "Valor_Costo": 46379938.1,
+      "Valor_Utilidad": 8299061.9,
+      "Porcentaje_Utilidad": 15.18,
       "Grupo_Personal": "Grupo Romero"
     }
   ],
@@ -4700,25 +4700,25 @@
     },
     "2026-12": {
       "fechaInicial": "2026-12-01",
-      "fechaFinal": "2026-12-08",
+      "fechaFinal": "2026-12-09",
       "totalVendedores": 42,
       "vendedores": [
         {
           "Id": "PRIIy7Os5Yx2Bp8Gf1Ek",
           "Descripcion": "Carolina Sanchez Pachon",
-          "Valor_Mercancia": 50333122.02,
-          "Valor_Costo": 37621628.38,
-          "Valor_Utilidad": 12711493.64,
-          "Porcentaje_Utilidad": 25.25,
+          "Valor_Mercancia": 50907122.02,
+          "Valor_Costo": 38079107.37,
+          "Valor_Utilidad": 12828014.65,
+          "Porcentaje_Utilidad": 25.2,
           "Grupo_Personal": null
         },
         {
           "Id": "PRIZn5Ww1Be2Dq5Ho2Uc",
           "Descripcion": "Rafael Francisco Novoa Palladino",
-          "Valor_Mercancia": 80839012.93,
-          "Valor_Costo": 16053547.37,
-          "Valor_Utilidad": 64785465.56,
-          "Porcentaje_Utilidad": 80.14,
+          "Valor_Mercancia": 90345991.93,
+          "Valor_Costo": 17079547.37,
+          "Valor_Utilidad": 73266444.56,
+          "Porcentaje_Utilidad": 81.1,
           "Grupo_Personal": null
         },
         {
@@ -4733,10 +4733,10 @@
         {
           "Id": "PRIFa2Ec2Dw9Xo9Cs3Dp",
           "Descripcion": "Karent Carrillo Marin",
-          "Valor_Mercancia": 19026110,
-          "Valor_Costo": 14429120.95,
-          "Valor_Utilidad": 4596989.05,
-          "Porcentaje_Utilidad": 24.16,
+          "Valor_Mercancia": 19146110,
+          "Valor_Costo": 14516120.95,
+          "Valor_Utilidad": 4629989.05,
+          "Porcentaje_Utilidad": 24.18,
           "Grupo_Personal": "Grupo Beltran"
         },
         {
@@ -4751,19 +4751,19 @@
         {
           "Id": "PRILc9Hq2Ew2Jy0By2Ue",
           "Descripcion": "Claudia Patricia Triana Olaya",
-          "Valor_Mercancia": 229985923.9,
-          "Valor_Costo": 194463014.17,
-          "Valor_Utilidad": 35522909.73,
-          "Porcentaje_Utilidad": 15.45,
+          "Valor_Mercancia": 234927912.9,
+          "Valor_Costo": 199009679.36,
+          "Valor_Utilidad": 35918233.54,
+          "Porcentaje_Utilidad": 15.29,
           "Grupo_Personal": "Grupo Beltran"
         },
         {
           "Id": "PRILi1Ea7Oh5Db3Gu3Gc",
           "Descripcion": "Maria Angelica Alvarez Morales",
-          "Valor_Mercancia": 156250252,
-          "Valor_Costo": 134246807.34,
-          "Valor_Utilidad": 22003444.66,
-          "Porcentaje_Utilidad": 14.08,
+          "Valor_Mercancia": 167999502,
+          "Valor_Costo": 144180259.77,
+          "Valor_Utilidad": 23819242.23,
+          "Porcentaje_Utilidad": 14.18,
           "Grupo_Personal": "Grupo Beltran"
         },
         {
@@ -4778,28 +4778,28 @@
         {
           "Id": "PRIPz0Ah0Pp9Po0Wm9Rt",
           "Descripcion": "Lington Linares Linares",
-          "Valor_Mercancia": 232833651,
-          "Valor_Costo": 192894784.07,
-          "Valor_Utilidad": 39938866.93,
-          "Porcentaje_Utilidad": 17.15,
+          "Valor_Mercancia": 233341651,
+          "Valor_Costo": 193299138.95,
+          "Valor_Utilidad": 40042512.05,
+          "Porcentaje_Utilidad": 17.16,
           "Grupo_Personal": "Grupo Beltran"
         },
         {
           "Id": "PRIRe3Ey3Fu2Qn7Rg5Rp",
           "Descripcion": "Dilma Constanza Cuesta Rubiano",
-          "Valor_Mercancia": 36337759,
-          "Valor_Costo": 28553821.97,
-          "Valor_Utilidad": 7783937.03,
-          "Porcentaje_Utilidad": 21.42,
+          "Valor_Mercancia": 41395484,
+          "Valor_Costo": 32086340.5,
+          "Valor_Utilidad": 9309143.5,
+          "Porcentaje_Utilidad": 22.49,
           "Grupo_Personal": "Grupo Beltran"
         },
         {
           "Id": "PRIXj8Eo6Vt2Zc3Mq2Bq",
           "Descripcion": "Gina Paola Garcia Quito",
-          "Valor_Mercancia": 72543792,
-          "Valor_Costo": 60637940.98,
-          "Valor_Utilidad": 11905851.02,
-          "Porcentaje_Utilidad": 16.41,
+          "Valor_Mercancia": 76424792,
+          "Valor_Costo": 63954644.5,
+          "Valor_Utilidad": 12470147.5,
+          "Porcentaje_Utilidad": 16.32,
           "Grupo_Personal": "Grupo Beltran"
         },
         {
@@ -4814,19 +4814,19 @@
         {
           "Id": "PRIDd7Fx9Wd2Kx8Fm8Rf",
           "Descripcion": "Johanna Jaime Murcia",
-          "Valor_Mercancia": 108272055,
-          "Valor_Costo": 85560038.72,
-          "Valor_Utilidad": 22712016.28,
-          "Porcentaje_Utilidad": 20.98,
+          "Valor_Mercancia": 109472055,
+          "Valor_Costo": 86520038.72,
+          "Valor_Utilidad": 22952016.28,
+          "Porcentaje_Utilidad": 20.97,
           "Grupo_Personal": "Grupo Caballero"
         },
         {
           "Id": "PRIEb1Ho3Zd3Zq6Lm8Ir",
           "Descripcion": "Jasbleidy Johana Mojica",
-          "Valor_Mercancia": 40503752.44,
-          "Valor_Costo": 35232798.03,
-          "Valor_Utilidad": 5270954.41,
-          "Porcentaje_Utilidad": 13.01,
+          "Valor_Mercancia": 51740752.44,
+          "Valor_Costo": 45125275.66,
+          "Valor_Utilidad": 6615476.78,
+          "Porcentaje_Utilidad": 12.79,
           "Grupo_Personal": "Grupo Caballero"
         },
         {
@@ -4841,10 +4841,10 @@
         {
           "Id": "PRIEi8Cc1Ry6Iw3Um3Vj",
           "Descripcion": "Daniel Galindo Giron",
-          "Valor_Mercancia": 24870489,
-          "Valor_Costo": 21248107.83,
-          "Valor_Utilidad": 3622381.17,
-          "Porcentaje_Utilidad": 14.56,
+          "Valor_Mercancia": 42422860,
+          "Valor_Costo": 35289789.83,
+          "Valor_Utilidad": 7133070.17,
+          "Porcentaje_Utilidad": 16.81,
           "Grupo_Personal": "Grupo Caballero"
         },
         {
@@ -4859,19 +4859,19 @@
         {
           "Id": "PRIFz5Ei1Wk0Kv3Qs5Vl",
           "Descripcion": "Fernando Alberto Quiñonez",
-          "Valor_Mercancia": 110249237,
-          "Valor_Costo": 88577961.24,
-          "Valor_Utilidad": 21671275.76,
-          "Porcentaje_Utilidad": 19.66,
+          "Valor_Mercancia": 110486437,
+          "Valor_Costo": 88780138.68,
+          "Valor_Utilidad": 21706298.32,
+          "Porcentaje_Utilidad": 19.65,
           "Grupo_Personal": "Grupo Caballero"
         },
         {
           "Id": "PRIHo0Ea7Uv1Bp5Lp4Kp",
           "Descripcion": "Adriana Cucaita Bonilla",
-          "Valor_Mercancia": 1205000,
-          "Valor_Costo": 972504.66,
-          "Valor_Utilidad": 232495.34,
-          "Porcentaje_Utilidad": 19.29,
+          "Valor_Mercancia": 1667250,
+          "Valor_Costo": 1316950.2,
+          "Valor_Utilidad": 350299.8,
+          "Porcentaje_Utilidad": 21.01,
           "Grupo_Personal": "Grupo Caballero"
         },
         {
@@ -4886,10 +4886,10 @@
         {
           "Id": "PRIIc3Ot9Zh9Tn1Kp7Wk",
           "Descripcion": "Maria Alejandra Velásquez Espinosa",
-          "Valor_Mercancia": 64220275,
-          "Valor_Costo": 53505770.3,
-          "Valor_Utilidad": 10714504.7,
-          "Porcentaje_Utilidad": 16.68,
+          "Valor_Mercancia": 66341275,
+          "Valor_Costo": 55216778.3,
+          "Valor_Utilidad": 11124496.7,
+          "Porcentaje_Utilidad": 16.77,
           "Grupo_Personal": "Grupo Caballero"
         },
         {
@@ -4940,19 +4940,19 @@
         {
           "Id": "PRIJu3Tk9Wh4Sa6Rp2If",
           "Descripcion": "Maria Eugenia Cruz Herrera",
-          "Valor_Mercancia": 42942206,
-          "Valor_Costo": 31843028.18,
-          "Valor_Utilidad": 11099177.82,
-          "Porcentaje_Utilidad": 25.85,
+          "Valor_Mercancia": 43407308,
+          "Valor_Costo": 32087295.72,
+          "Valor_Utilidad": 11320012.28,
+          "Porcentaje_Utilidad": 26.08,
           "Grupo_Personal": "Grupo Novoa"
         },
         {
           "Id": "PRIKd7Sa8Xd1Tj4Kx1Wk",
           "Descripcion": "Rosa Maria Mendoza Mendoza",
-          "Valor_Mercancia": 43377390.33,
-          "Valor_Costo": 36078955.15,
-          "Valor_Utilidad": 7298435.18,
-          "Porcentaje_Utilidad": 16.83,
+          "Valor_Mercancia": 73081915.33,
+          "Valor_Costo": 57468629.93,
+          "Valor_Utilidad": 15613285.4,
+          "Porcentaje_Utilidad": 21.36,
           "Grupo_Personal": "Grupo Novoa"
         },
         {
@@ -4976,28 +4976,28 @@
         {
           "Id": "PRITb4Ak9Cg2Mc6Xa7Kb",
           "Descripcion": "Oscar Fernando Morales Neira",
-          "Valor_Mercancia": 260855336,
-          "Valor_Costo": 225341925.01,
-          "Valor_Utilidad": 35513410.99,
-          "Porcentaje_Utilidad": 13.61,
+          "Valor_Mercancia": 261912336,
+          "Valor_Costo": 226131912.01,
+          "Valor_Utilidad": 35780423.99,
+          "Porcentaje_Utilidad": 13.66,
           "Grupo_Personal": "Grupo Novoa"
         },
         {
           "Id": "PRIUe3Up1Mt8Lp6Ui2Oy",
           "Descripcion": "Javier Antonio Cortes Murcia",
-          "Valor_Mercancia": 73654044,
-          "Valor_Costo": 62467891.78,
-          "Valor_Utilidad": 11186152.22,
+          "Valor_Mercancia": 73637744,
+          "Valor_Costo": 62454492.63,
+          "Valor_Utilidad": 11183251.37,
           "Porcentaje_Utilidad": 15.19,
           "Grupo_Personal": "Grupo Novoa"
         },
         {
           "Id": "PRIWo4Qc9Hp0Gq3At2Jp",
           "Descripcion": "Wilson Fernando Sanchez Monroy",
-          "Valor_Mercancia": 9791307.82,
-          "Valor_Costo": 7584263.63,
-          "Valor_Utilidad": 2207044.19,
-          "Porcentaje_Utilidad": 22.54,
+          "Valor_Mercancia": 23159307.82,
+          "Valor_Costo": 19524263.63,
+          "Valor_Utilidad": 3635044.19,
+          "Porcentaje_Utilidad": 15.7,
           "Grupo_Personal": "Grupo Novoa"
         },
         {
@@ -5012,10 +5012,10 @@
         {
           "Id": "PRIBf4De8Hh5Nn1Ti1Pi",
           "Descripcion": "Yeison Alonso Urrego Cortes",
-          "Valor_Mercancia": 276870596,
-          "Valor_Costo": 221189816.17,
-          "Valor_Utilidad": 55680779.83,
-          "Porcentaje_Utilidad": 20.11,
+          "Valor_Mercancia": 282295596,
+          "Valor_Costo": 224736065.17,
+          "Valor_Utilidad": 57559530.83,
+          "Porcentaje_Utilidad": 20.39,
           "Grupo_Personal": "Grupo Romero"
         },
         {
@@ -5048,10 +5048,10 @@
         {
           "Id": "PRIQd5Tg4Yj2Ay8Dx1Bm",
           "Descripcion": "Jhonatan Camilo Hernandez Martinez",
-          "Valor_Mercancia": 297469468.72,
-          "Valor_Costo": 259333407.05,
-          "Valor_Utilidad": 38136061.67,
-          "Porcentaje_Utilidad": 12.82,
+          "Valor_Mercancia": 308647453.72,
+          "Valor_Costo": 269414889.02,
+          "Valor_Utilidad": 39232564.7,
+          "Porcentaje_Utilidad": 12.71,
           "Grupo_Personal": "Grupo Romero"
         },
         {
@@ -5066,19 +5066,19 @@
         {
           "Id": "PRIXn6Df1Ys1Ru6Zo7Yi",
           "Descripcion": "Jessica Lorena Valencia Isaza",
-          "Valor_Mercancia": 10050554.32,
-          "Valor_Costo": 7798420.14,
-          "Valor_Utilidad": 2252134.18,
-          "Porcentaje_Utilidad": 22.41,
+          "Valor_Mercancia": 14142554.32,
+          "Valor_Costo": 11518420.14,
+          "Valor_Utilidad": 2624134.18,
+          "Porcentaje_Utilidad": 18.55,
           "Grupo_Personal": "Grupo Romero"
         },
         {
           "Id": "PRIZd9Wp9Za8Hg5Lj2Sw",
           "Descripcion": "Jhonatan Steven Acevedo Fonseca",
-          "Valor_Mercancia": 20465000,
-          "Valor_Costo": 18131678.4,
-          "Valor_Utilidad": 2333321.6,
-          "Porcentaje_Utilidad": 11.4,
+          "Valor_Mercancia": 54679000,
+          "Valor_Costo": 46379938.1,
+          "Valor_Utilidad": 8299061.9,
+          "Porcentaje_Utilidad": 15.18,
           "Grupo_Personal": "Grupo Romero"
         }
       ]
