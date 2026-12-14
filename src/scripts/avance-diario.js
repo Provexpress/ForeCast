@@ -1132,6 +1132,16 @@
   function resolveQuarterScope(requestedScope, explicitDirectorName) {
     const user = (typeof CURRENT_USER !== 'undefined' && CURRENT_USER) ? CURRENT_USER : (window.CURRENT_USER || null);
     const role = user && user.role ? user.role : 'gerencia';
+    const isGerenciaUser = role === 'gerencia' || role === 'gerencia_director';
+
+    // Si el perfil es gerencial, siempre descarga el consolidado de todos los directores
+    if (isGerenciaUser) {
+      return {
+        scope: 'gerencia',
+        directorName: '',
+        directores: DEFAULT_DIRECTORES.slice()
+      };
+    }
 
     // Un director solo puede consultar/descargar su propia area y sus comerciales
     if (role === 'director') {

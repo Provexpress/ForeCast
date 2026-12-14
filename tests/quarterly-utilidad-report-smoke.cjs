@@ -222,14 +222,21 @@ async function run() {
     gerenciaAll.quarters.Q4.totals.metaQ;
   assert.equal(gerenciaAll.consolidated.totals.metaAnual, sumMetaAll, 'Meta anual debe igualar suma Q1..Q4');
 
-  // 3. Verificar alcance restringido de Director (solo su area / sus comerciales)
+  // 3. Perfil gerencial incluso desde pestaña Por Director debe descargar TODOS los directores
   getElement('sel-director').value = 'Angélica Caballero';
   const dirFromGerencia = ctx.window.buildQuarterlyReportDataset('Q4', 'director');
-  assert.equal(dirFromGerencia.scope, 'director');
-  assert.equal(dirFromGerencia.directorName, 'Angélica Caballero');
-  assert.equal(dirFromGerencia.quarters.Q4.totals.execCount, 11);
+  assert.equal(dirFromGerencia.scope, 'gerencia', 'Perfil gerencia debe consolidar todos los directores');
+  assert.equal(dirFromGerencia.directores.length, 4);
+  assert.equal(dirFromGerencia.quarters.Q4.totals.execCount, 40);
 
-  // Forzar rol director: incluso si intentan pedir scope 'gerencia', queda bloqueado a su propio grupo
+  // Perfil gerencia_director (ej. Rafael Novoa / Óscar Beltrán) tambien consolida todos los directores
+  ctx.CURRENT_USER = { role: 'gerencia_director', email: 'rafael.novoa@provexpress.com.co', directorGroup: 'Rafael Novoa', group: 1 };
+  ctx.window.CURRENT_USER = ctx.CURRENT_USER;
+  const dirFromGerenciaDir = ctx.window.buildQuarterlyReportDataset('Q4', 'director');
+  assert.equal(dirFromGerenciaDir.scope, 'gerencia');
+  assert.equal(dirFromGerenciaDir.quarters.Q4.totals.execCount, 40);
+
+  // Rol director: solo su area / sus comerciales (incluso si se solicita scope 'gerencia')
   ctx.CURRENT_USER = { role: 'director', email: 'oscar.beltran@provexpress.com.co', directorGroup: 'Óscar Beltrán', group: 3 };
   ctx.window.CURRENT_USER = ctx.CURRENT_USER;
   const dirLocked = ctx.window.buildQuarterlyReportDataset('ALL', 'gerencia');
@@ -260,6 +267,8 @@ async function run() {
   assert.deepEqual(expAllGer.sheetNames, ['Consolidado Q1-Q4', 'Q1 (Ene-Mar)', 'Q2 (Abr-Jun)', 'Q3 (Jul-Sep)', 'Q4 (Oct-Dic)']);
   assert.ok(expAllGer.buffer && expAllGer.buffer.byteLength > 100, 'Buffer XLSX Todos los Q debe generarse');
 
+  ctx.CURRENT_USER = { role: 'director', email: 'angelica.caballero@provexpress.com.co', directorGroup: 'Angélica Caballero', group: 2 };
+  ctx.window.CURRENT_USER = ctx.CURRENT_USER;
   const expDirAll = await ctx.window.exportQuarterlyUtilidadReportToExcel({
     quarter: 'ALL',
     scope: 'director',
@@ -268,6 +277,9 @@ async function run() {
   });
   assert.equal(expDirAll.filename, 'Reporte_Meta_Utilidad_Director_Angelica_Caballero_Todos_Los_Q_2026.xlsx');
   assert.equal(expDirAll.dataset.consolidated.totals.execCount, 11);
+
+  ctx.CURRENT_USER = { role: 'gerencia', email: 'especialista.preventa@provexpress.com.co' };
+  ctx.window.CURRENT_USER = ctx.CURRENT_USER;
 
   // 5. Verificar botones en Gerencia y Director + apertura/interaccion del modal
   ctx.renderGerenciaCumplimientoTable();
