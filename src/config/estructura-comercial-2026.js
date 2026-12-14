@@ -379,14 +379,59 @@
     return String(fileName || '').replace(/\.(xlsx|xls)$/i, '').trim();
   }
 
+  const normalizeNameCache = new Map();
   function normalizeName(value){
-    return String(value || '')
+    const raw = value == null ? '' : String(value);
+    if(normalizeNameCache.has(raw)) return normalizeNameCache.get(raw);
+    const normalized = raw
       .replace(/\.(xlsx|xls)$/i, '')
       .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
       .toLowerCase()
       .replace(/[^a-z0-9\s]/g, ' ')
       .replace(/\s+/g, ' ')
       .trim();
+    if(normalizeNameCache.size >= 4000) normalizeNameCache.clear();
+    normalizeNameCache.set(raw, normalized);
+    return normalized;
+  }
+
+  function toPhoneticName(normalizedValue){
+    return String(normalizedValue || '')
+      .replace(/y/g, 'i')
+      .replace(/b/g, 'v')
+      .replace(/rr/g, 'r')
+      .replace(/nn/g, 'n');
+  }
+
+  function buildEmailNameIndex(entries){
+    const exact = new Map();
+    const phonetic = new Map();
+    for(const [email, data] of entries || []) {
+      const candidates = [
+        data && data.nombre,
+        data && fileBaseName(data.archivo),
+        ...(Array.isArray(data && data.aliases) ? data.aliases : [])
+      ];
+      for(const cand of candidates) {
+        const norm = normalizeName(cand);
+        if(norm && !exact.has(norm)) exact.set(norm, email);
+      }
+      const phonCandidates = [
+        data && data.nombre,
+        ...(Array.isArray(data && data.aliases) ? data.aliases : [])
+      ];
+      for(const cand of phonCandidates) {
+        const phon = toPhoneticName(normalizeName(cand));
+        if(phon && !phonetic.has(phon)) phonetic.set(phon, email);
+      }
+    }
+    return { exact, phonetic };
+  }
+
+  function lookupEmailByName(index, name){
+    const target = normalizeName(name);
+    if(!target) return '';
+    return index.exact.get(target) || index.phonetic.get(toPhoneticName(target)) || '';
   }
 
   function getDirectorEntries(){
@@ -482,29 +527,10 @@
     return [...new Set([user.nombre, fileBaseName(user.archivo), ...aliases].filter(Boolean))];
   }
 
+  const PREVENTA_NAME_INDEX = buildEmailNameIndex(getPreventaEntries());
+
   function getPreventaEmailByName(name){
-    const target = normalizeName(name);
-    if(!target) return '';
-    const targetPhon = target.replace(/y/g, 'i').replace(/b/g, 'v').replace(/rr/g, 'r').replace(/nn/g, 'n');
-    const entry = getPreventaEntries().find(([, data]) => {
-      if(normalizeName(data.nombre) === target || normalizeName(fileBaseName(data.archivo)) === target) {
-        return true;
-      }
-      if(Array.isArray(data.aliases) && data.aliases.some(a => normalizeName(a) === target)) {
-        return true;
-      }
-      const dataNorm = normalizeName(data.nombre);
-      const dataPhon = dataNorm.replace(/y/g, 'i').replace(/b/g, 'v').replace(/rr/g, 'r').replace(/nn/g, 'n');
-      if(dataPhon === targetPhon) return true;
-      if(Array.isArray(data.aliases)) {
-        for(const a of data.aliases) {
-          const aPhon = normalizeName(a).replace(/y/g, 'i').replace(/b/g, 'v').replace(/rr/g, 'r').replace(/nn/g, 'n');
-          if(aPhon === targetPhon) return true;
-        }
-      }
-      return false;
-    });
-    return entry ? entry[0] : '';
+    return lookupEmailByName(PREVENTA_NAME_INDEX, name);
   }
 
   function canonicalizePreventaName(name){
@@ -612,29 +638,10 @@
     return [...new Set([executive.nombre, fileBaseName(executive.archivo), ...aliases].filter(Boolean))];
   }
 
+  const EXECUTIVE_NAME_INDEX = buildEmailNameIndex(getExecutiveEntries());
+
   function getExecutiveEmailByName(name){
-    const target = normalizeName(name);
-    if(!target) return '';
-    const targetPhon = target.replace(/y/g, 'i').replace(/b/g, 'v').replace(/rr/g, 'r').replace(/nn/g, 'n');
-    const entry = getExecutiveEntries().find(([, data]) => {
-      if (normalizeName(data.nombre) === target || normalizeName(fileBaseName(data.archivo)) === target) {
-        return true;
-      }
-      if (Array.isArray(data.aliases) && data.aliases.some(a => normalizeName(a) === target)) {
-        return true;
-      }
-      const dataNorm = normalizeName(data.nombre);
-      const dataPhon = dataNorm.replace(/y/g, 'i').replace(/b/g, 'v').replace(/rr/g, 'r').replace(/nn/g, 'n');
-      if (dataPhon === targetPhon) return true;
-      if (Array.isArray(data.aliases)) {
-        for (const a of data.aliases) {
-          const aPhon = normalizeName(a).replace(/y/g, 'i').replace(/b/g, 'v').replace(/rr/g, 'r').replace(/nn/g, 'n');
-          if (aPhon === targetPhon) return true;
-        }
-      }
-      return false;
-    });
-    return entry ? entry[0] : '';
+    return lookupEmailByName(EXECUTIVE_NAME_INDEX, name);
   }
 
   function canonicalizeExecutiveName(name){

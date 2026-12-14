@@ -1868,15 +1868,23 @@ function formatFieldLabel(key){
   return DETAIL_FIELD_LABELS[normalized] || cleanDisplayText(mapped, cleanDisplayText(key, 'Campo'));
 }
 
+const _personNameNormCache = new Map();
+let _namesMatchStructureRef = null;
+const _namesMatchPairCache = new Map();
+
 function normalizePersonName(v){
-  return (v||'')
-    .toString()
+  const raw = (v || '').toString();
+  if(_personNameNormCache.has(raw)) return _personNameNormCache.get(raw);
+  const normalized = raw
     .replace(/\.(xlsx|xls)$/i,'')
     .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
     .toLowerCase()
     .replace(/[^a-z0-9\s]/g,' ')
     .replace(/\s+/g,' ')
     .trim();
+  if(_personNameNormCache.size >= 4000) _personNameNormCache.clear();
+  _personNameNormCache.set(raw, normalized);
+  return normalized;
 }
 
 function namesMatch(a,b){
@@ -1885,46 +1893,94 @@ function namesMatch(a,b){
   if(!na || !nb) return false;
   if(na === nb) return true;
 
-  // 1. Verificación cruzada por estructura comercial oficial / aliases
+  // Verificación cruzada con caché invalidada si cambia la estructura comercial
   const structure = getForecastStructure();
-  if(structure.getExecutiveEmailByName) {
-    const emailA = structure.getExecutiveEmailByName(a);
-    const emailB = structure.getExecutiveEmailByName(b);
-    if(emailA && emailB && emailA === emailB) return true;
+  if(structure !== _namesMatchStructureRef) {
+    _namesMatchStructureRef = structure;
+    _namesMatchPairCache.clear();
   }
-  if(structure.getPreventaEmailByName) {
-    const pEmailA = structure.getPreventaEmailByName(a);
-    const pEmailB = structure.getPreventaEmailByName(b);
-    if(pEmailA && pEmailB && pEmailA === pEmailB) return true;
+  const cacheKey = na < nb ? na + '\0' + nb : nb + '\0' + na;
+  if(_namesMatchPairCache.has(cacheKey)) return _namesMatchPairCache.get(cacheKey);
+
+  let matched = false;
+
+  // 1. Verificación cruzada por estructura comercial oficial / aliases
+  if(structure.getExecutiveEmailByName) {
+    const emailA = structure.getExecutiveEmailByName(na);
+    const emailB = structure.getExecutiveEmailByName(nb);
+    if(emailA && emailB && emailA === emailB) matched = true;
+  }
+  if(!matched && structure.getPreventaEmailByName) {
+    const pEmailA = structure.getPreventaEmailByName(na);
+    const pEmailB = structure.getPreventaEmailByName(nb);
+    if(pEmailA && pEmailB && pEmailA === pEmailB) matched = true;
   }
 
   // 2. Permite casos como "dayana chala" vs "dayana chala perez"
-  if((na.includes(nb) || nb.includes(na)) && Math.min(na.length, nb.length) >= 8) {
-    return true;
+  if(!matched && (na.includes(nb) || nb.includes(na)) && Math.min(na.length, nb.length) >= 8) {
+    matched = true;
   }
 
   // 3. Normalización fonética / variaciones ortográficas comunes (y <-> i, b <-> v, rr <-> r, nn <-> n)
-  const phonNa = na.replace(/y/g, 'i').replace(/b/g, 'v').replace(/rr/g, 'r').replace(/nn/g, 'n');
-  const phonNb = nb.replace(/y/g, 'i').replace(/b/g, 'v').replace(/rr/g, 'r').replace(/nn/g, 'n');
-  if(phonNa === phonNb) return true;
-  if((phonNa.includes(phonNb) || phonNb.includes(phonNa)) && Math.min(phonNa.length, phonNb.length) >= 8) {
-    return true;
+  if(!matched) {
+    const phonNa = na.replace(/y/g, 'i').replace(/b/g, 'v').replace(/rr/g, 'r').replace(/nn/g, 'n');
+    const phonNb = nb.replace(/y/g, 'i').replace(/b/g, 'v').replace(/rr/g, 'r').replace(/nn/g, 'n');
+    if(phonNa === phonNb) {
+      matched = true;
+    } else if((phonNa.includes(phonNb) || phonNb.includes(phonNa)) && Math.min(phonNa.length, phonNb.length) >= 8) {
+      matched = true;
+    } else {
+      const ta = [...new Set(na.split(' ').filter(Boolean))];
+      const tb = [...new Set(nb.split(' ').filter(Boolean))];
+      const common = ta.filter(t => tb.includes(t));
+
+      if(common.length >= 2 || (common.length === 1 && (ta.length === 1 || tb.length === 1) && common[0].length >= 5)) {
+        matched = true;
+      } else {
+        const phonTa = [...new Set(phonNa.split(' ').filter(Boolean))];
+        const phonTb = [...new Set(phonNb.split(' ').filter(Boolean))];
+        const phonCommon = phonTa.filter(t => phonTb.includes(t));
+        if(phonCommon.length >= 2 || (phonCommon.length === 1 && (phonTa.length === 1 || phonTb.length === 1) && phonCommon[0].length >= 5)) {
+          matched = true;
+        }
+      }
+    }
   }
 
-  const ta = [...new Set(na.split(' ').filter(Boolean))];
-  const tb = [...new Set(nb.split(' ').filter(Boolean))];
-  const common = ta.filter(t => tb.includes(t));
+  if(_namesMatchPairCache.size >= 8000) _namesMatchPairCache.clear();
+  _namesMatchPairCache.set(cacheKey, matched);
+  return matched;
+}
 
-  if(common.length >= 2) return true;
-  if(common.length === 1 && (ta.length === 1 || tb.length === 1) && common[0].length >= 5) return true;
-
-  const phonTa = [...new Set(phonNa.split(' ').filter(Boolean))];
-  const phonTb = [...new Set(phonNb.split(' ').filter(Boolean))];
-  const phonCommon = phonTa.filter(t => phonTb.includes(t));
-  if(phonCommon.length >= 2) return true;
-  if(phonCommon.length === 1 && (phonTa.length === 1 || phonTb.length === 1) && phonCommon[0].length >= 5) return true;
-
-  return false;
+/**
+ * Agrupa registros por nombre normalizado una sola vez para evitar escaneos cuadráticos O(personas * filas).
+ */
+function createPersonRowMatcher(rows, getRowPerson){
+  const buckets = new Map();
+  const list = rows || [];
+  for(let i = 0; i < list.length; i++) {
+    const row = list[i];
+    const rawName = getRowPerson ? getRowPerson(row) : (row && row['COMERCIAL']);
+    const key = normalizePersonName(rawName);
+    if(!key) continue;
+    let bucket = buckets.get(key);
+    if(!bucket) {
+      bucket = [];
+      buckets.set(key, bucket);
+    }
+    bucket.push(row);
+  }
+  const entries = [...buckets.entries()];
+  return function matchPersonRows(targetName){
+    const matched = [];
+    for(let i = 0; i < entries.length; i++) {
+      if(namesMatch(entries[i][0], targetName)) {
+        const bucket = entries[i][1];
+        for(let j = 0; j < bucket.length; j++) matched.push(bucket[j]);
+      }
+    }
+    return matched;
+  };
 }
 
 function getExecutiveCuota(executiveName){
@@ -5723,7 +5779,8 @@ function renderDirector(){
         ...data.map(r=>(r['COMERCIAL']||'').trim()).filter(Boolean),
         ...(LOADED_FILES_BY_DIR[dir]||[]).map(f=>f.name.replace(/\.(xlsx|xls)$/i,'').trim()).filter(Boolean)
       ])].sort((a, b) => a.localeCompare(b, 'es'));
-  const execsWithData = execs.filter(e => data.some(r => namesMatch(r['COMERCIAL'], e)));
+  const matchDirectorExecRows = createPersonRowMatcher(data, r => r['COMERCIAL']);
+  const execsWithData = execs.filter(e => matchDirectorExecRows(e).length > 0);
   
   // Evolution del director
   const evoMonthKeys = mes
@@ -5765,7 +5822,7 @@ function renderDirector(){
   
   // Equipo execs
   const ejCards=execs.map((e,i)=>{
-    const ed=data.filter(r=>namesMatch(r['COMERCIAL'], e));
+    const ed=matchDirectorExecRows(e);
     const cop=ed.reduce((s,r)=>s+toCOP(r),0);
     const gan=ed.filter(r=>r['ESTADO']==='GANADA').length;
     const pen=ed.filter(r=>r['ESTADO']==='PENDIENTE').length;
@@ -6074,13 +6131,13 @@ function renderEjecutivo(){
     ? structure.getEmailsByGroup(CURRENT_USER.group).map(em => structure.getExecutiveDisplayNameByEmail(em)).filter(Boolean)
     : (structure.estructura && structure.estructura.ejecutivos ? Object.values(structure.estructura.ejecutivos).map(e => e.nombre) : []);
   const execsFromData = [...new Set(ALL_DATA.map(r=>(r['COMERCIAL']||'').trim()).filter(Boolean))];
-  // Agregar ejecutivos de archivos cargados aunque estén vacíos
+  // Agregar ejecutivos configurados y de archivos cargados deduplicando por alias canonico
   const execsFromFiles = Object.values(LOADED_FILES_BY_DIR||{}).flat()
     .map(f=>f.name.replace(/\.(xlsx|xls)$/i,'').trim());
-  const allExecs = execsFromData.slice();
-  [...configuredExecs, ...execsFromFiles].forEach(fileExecutive => {
-    if(fileExecutive && !allExecs.some(dataExecutive => namesMatch(dataExecutive, fileExecutive))) {
-      allExecs.push(fileExecutive);
+  const allExecs = [];
+  [...configuredExecs, ...execsFromData, ...execsFromFiles].forEach(candidate => {
+    if(candidate && !allExecs.some(existing => namesMatch(existing, candidate))) {
+      allExecs.push(candidate);
     }
   });
   allExecs.sort();
@@ -6103,10 +6160,11 @@ function renderEjecutivo(){
     renderEjecutivo();
     return;
   }
+  const matchExecutiveRows = createPersonRowMatcher(ALL_DATA, r => r['COMERCIAL']);
   const focusedBrand = EJECUTIVO_BRAND_FOCUS ? EJECUTIVO_BRAND_FOCUS.brandName : '';
   const focusedDirector = EJECUTIVO_BRAND_FOCUS ? EJECUTIVO_BRAND_FOCUS.directorName : '';
   const brandKey = normalizeCategoryValue(focusedBrand);
-  let execMonthRows = ej ? ALL_DATA.filter(r=>namesMatch(r['COMERCIAL'], ej)) : ALL_DATA;
+  let execMonthRows = ej ? matchExecutiveRows(ej) : ALL_DATA;
   if(focusedDirector) execMonthRows = execMonthRows.filter(r => cleanDisplayText(r['DIRECTOR'], '') === focusedDirector);
   if(focusedBrand) execMonthRows = execMonthRows.filter(r => normalizeCategoryValue(getRowBrandName(r)) === brandKey);
   const mes=syncMonthSelectOptions('sel-ej-mes', getForecastMonths(execMonthRows));
@@ -6114,7 +6172,7 @@ function renderEjecutivo(){
     window.fetchUtilidadForMonth(mes);
   }
   document.getElementById('persona-grid').innerHTML=execs.map((e,i)=>{
-    const allExecutiveRows=ALL_DATA.filter(r=>namesMatch(r['COMERCIAL'], e));
+    const allExecutiveRows=matchExecutiveRows(e);
     const ed=mes
       ? allExecutiveRows.filter(r=>getMonth(getRowDateValue(r))===mes)
       : allExecutiveRows;
@@ -6154,7 +6212,7 @@ function renderEjecutivo(){
   if(!ej && allExecs.length) { ej = allExecs[0]; if(selEj) selEj.value = ej; }
   if(!ej) return;
   
-  let data=ALL_DATA.filter(r=>namesMatch(r['COMERCIAL'], ej));
+  let data=matchExecutiveRows(ej);
   if(mes) data=data.filter(r=>getMonth(getRowDateValue(r))===mes);
   if(est) data=data.filter(r=>r['ESTADO']===est);
   if(focusedDirector) {
@@ -6540,10 +6598,12 @@ function renderSales(){
     else selCategoria.value = '';
   }
 
+  const matchSalesGridRows = createPersonRowMatcher(
+    mode === 'pendientes' ? allPending : allSales,
+    mode === 'pendientes' ? getSalesPendingSupportName : getSalesSupportName
+  );
   grid.innerHTML = allSupports.map((supportName, idx)=>{
-    const allSupportRows = mode === 'pendientes'
-      ? allPending.filter(r => namesMatch(getSalesPendingSupportName(r), supportName))
-      : allSales.filter(r => namesMatch(getSalesSupportName(r), supportName));
+    const allSupportRows = matchSalesGridRows(supportName);
     const supportRows = mode === 'reporte' && selMes.value
       ? allSupportRows.filter(r => getMonth(getRowDateValue(r)) === selMes.value)
       : allSupportRows;
@@ -6822,13 +6882,14 @@ function renderPreventa(){
     return;
   }
 
+  const matchPreventaRows = createPersonRowMatcher(allPreventa, getPreventaName);
   const selected = selPreventa.value;
-  const selectedBaseRows = selected ? allPreventa.filter(r => namesMatch(getPreventaName(r), selected)) : allPreventa;
+  const selectedBaseRows = selected ? matchPreventaRows(selected) : allPreventa;
   const mes = syncMonthSelectOptions('sel-preventa-mes', getForecastMonths(selectedBaseRows));
   const estado = selEstado.value;
 
   grid.innerHTML = allNames.map((name, idx)=>{
-    const allRows = allPreventa.filter(r => namesMatch(getPreventaName(r), name));
+    const allRows = matchPreventaRows(name);
     const rows = mes
       ? allRows.filter(r => getMonth(getRowDateValue(r)) === mes)
       : allRows;
