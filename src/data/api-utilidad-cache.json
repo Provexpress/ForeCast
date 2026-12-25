@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T11:19:54.252Z",
+  "updatedAt": "2026-12-25T11:26:47.749Z",
   "currentMonthKey": "2026-12",
   "vendedores": [
     {
@@ -212,10 +212,10 @@
     {
       "Id": "PRIYc5Wx7Mm3Os9Wd1Zi",
       "Descripcion": "Dayana Marcela Chala Rodríguez",
-      "Valor_Mercancia": 481334234.55,
-      "Valor_Costo": 429272581.72,
-      "Valor_Utilidad": 52061652.83,
-      "Porcentaje_Utilidad": 10.82,
+      "Valor_Mercancia": 1020742730.55,
+      "Valor_Costo": 919923905.61,
+      "Valor_Utilidad": 100818824.94,
+      "Porcentaje_Utilidad": 9.88,
       "Grupo_Personal": "Grupo Caballero"
     },
     {
@@ -4718,7 +4718,7 @@
     },
     "2026-12": {
       "fechaInicial": "2026-12-01",
-      "fechaFinal": "2026-12-24",
+      "fechaFinal": "2026-12-25",
       "totalVendedores": 44,
       "vendedores": [
         {
@@ -4931,10 +4931,10 @@
         {
           "Id": "PRIYc5Wx7Mm3Os9Wd1Zi",
           "Descripcion": "Dayana Marcela Chala Rodríguez",
-          "Valor_Mercancia": 481334234.55,
-          "Valor_Costo": 429272581.72,
-          "Valor_Utilidad": 52061652.83,
-          "Porcentaje_Utilidad": 10.82,
+          "Valor_Mercancia": 1020742730.55,
+          "Valor_Costo": 919923905.61,
+          "Valor_Utilidad": 100818824.94,
+          "Porcentaje_Utilidad": 9.88,
           "Grupo_Personal": "Grupo Caballero"
         },
         {
