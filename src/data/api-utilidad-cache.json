@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T11:03:23.678Z",
+  "updatedAt": "2026-12-28T12:56:30.732Z",
   "currentMonthKey": "2026-12",
   "vendedores": [
     {
@@ -4718,7 +4718,7 @@
     },
     "2026-12": {
       "fechaInicial": "2026-12-01",
-      "fechaFinal": "2026-12-27",
+      "fechaFinal": "2026-12-28",
       "totalVendedores": 44,
       "vendedores": [
         {
