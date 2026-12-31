@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T11:43:34.566Z",
+  "updatedAt": "2026-12-31T12:07:12.065Z",
   "currentMonthKey": "2026-12",
   "vendedores": [
     {
@@ -122,10 +122,10 @@
     {
       "Id": "PRIBp9Qy8Kv3Av2Nq8Oz",
       "Descripcion": "Angela Rocio Torres Matallana",
-      "Valor_Mercancia": 50000488.6,
-      "Valor_Costo": 38605372.28,
-      "Valor_Utilidad": 11395116.32,
-      "Porcentaje_Utilidad": 22.79,
+      "Valor_Mercancia": 120431672.6,
+      "Valor_Costo": 99516221.84,
+      "Valor_Utilidad": 20915450.76,
+      "Porcentaje_Utilidad": 17.37,
       "Grupo_Personal": "Grupo Caballero"
     },
     {
@@ -4718,7 +4718,7 @@
     },
     "2026-12": {
       "fechaInicial": "2026-12-01",
-      "fechaFinal": "2026-12-30",
+      "fechaFinal": "2026-12-31",
       "totalVendedores": 44,
       "vendedores": [
         {
@@ -4841,10 +4841,10 @@
         {
           "Id": "PRIBp9Qy8Kv3Av2Nq8Oz",
           "Descripcion": "Angela Rocio Torres Matallana",
-          "Valor_Mercancia": 50000488.6,
-          "Valor_Costo": 38605372.28,
-          "Valor_Utilidad": 11395116.32,
-          "Porcentaje_Utilidad": 22.79,
+          "Valor_Mercancia": 120431672.6,
+          "Valor_Costo": 99516221.84,
+          "Valor_Utilidad": 20915450.76,
+          "Porcentaje_Utilidad": 17.37,
           "Grupo_Personal": "Grupo Caballero"
         },
         {
